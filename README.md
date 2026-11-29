@@ -1,83 +1,46 @@
-# Bonvino
+# BonVino
 
-**Practical Application Integrator Project - UTN-FRC - DSI**
+**Trabajo Práctico Integrador de Aplicación — UTN-FRC — Diseño de Sistemas de Información**
 
-Welcome to **Bonvino**, a project developed as part of the Practical Application Integrator Project at the Facultad Regional Córdoba of the Universidad Tecnológica Nacional (UTN-FRC). This repository contains all the source code and documentation for creating an innovative application that blends technology and enology.
+BonVino es un proyecto desarrollado como parte del Trabajo Práctico Integrador de la Facultad Regional Córdoba de la Universidad Tecnológica Nacional (UTN-FRC).
 
-## Project Description
+## Descripción del proyecto
 
-Bonvino is an application designed to enhance the experience of wine enthusiasts by providing a platform where users can discover, rate, and comment on various wines. The application includes features such as:
+BonVino es una aplicación orientada a la gestión y actualización de vinos de bodegas. En su alcance actual, permite consultar las bodegas almacenadas, identificar cuáles deben actualizarse y procesar los vinos asociados.
 
-- **Wine Catalog**: A comprehensive database with detailed descriptions of wines from different wineries.
-- **Reviews and Ratings**: Users can leave their opinions and ratings for the wines they have tasted.
-- **Personalized Recommendations**: Algorithms that suggest wines based on user preferences.
-- **Events and Tastings**: Information about local wine-related events.
-- **User Profile**: Each user can manage their profile, view their tasting history, and save their favorites.
+El sistema compara la información recibida con los vinos existentes para actualizar los datos conocidos y registrar los vinos nuevos. También identifica a los enófilos que siguen a cada bodega y genera una notificación interna mediante el patrón Observer.
 
-## Technologies Used
+## Funcionalidades implementadas
 
-The Bonvino project is developed using a combination of modern technologies to ensure a robust and efficient application. Key technologies include:
+- Carga de entidades desde una base de datos SQLite.
+- Detección de bodegas pendientes de actualización según su período de actualización y fecha de última modificación.
+- Selección de una bodega para procesar.
+- Obtención simulada de los datos de sus vinos.
+- Comparación de los vinos recibidos con los existentes.
+- Actualización de vinos conocidos y creación de vinos nuevos.
+- Identificación de los enófilos seguidores de la bodega.
+- Generación de notificaciones internas.
+- Visualización de los vinos creados y actualizados en tablas.
 
-- **Frontend**: React.js for an interactive and dynamic user interface.
-- **Backend**: Node.js with Express.js for server and API development.
-- **Database**: MongoDB for flexible and scalable data storage.
-- **Authentication**: Secure authentication and authorization using JWT.
-- **Deployment**: Docker for containerization and cloud deployment.
+> **Nota sobre el alcance:** La versión actual se centra en el caso de uso de importar o actualizar los vinos de una bodega. Las reseñas, recomendaciones, eventos, perfiles de usuario y demás funciones mencionadas en la descripción original no están implementadas.
 
-## Installation and Setup
+## Tecnologías utilizadas
 
-To run the Bonvino application locally, follow these steps:
+- **Python**
+- **PyQt6** para la interfaz gráfica.
+- **SQLAlchemy** como ORM.
+- **SQLite** como base de datos.
+- **python-dateutil** para cálculos de fechas.
+- Archivos **CSV** para datos de ejemplo.
 
-1. Clone the repository:
-    ```sh
-    git clone https://github.com/your-username/bonvino.git
-    ```
+La actualización utiliza datos simulados definidos en el código; no se conecta a una API externa. Las notificaciones también son internas y se simulan en la aplicación.
 
-2. Navigate to the project directory:
-    ```sh
-    cd bonvino
-    ```
+## Organización del proyecto
 
-3. Install the necessary dependencies for both backend and frontend:
-    ```sh
-    npm install
-    cd client
-    npm install
-    cd ..
-    ```
+- `main.py`: punto de entrada de la aplicación.
+- `Interfaz/`: interfaz gráfica desarrollada con PyQt6.
+- `Controlador/`: coordinación del caso de uso.
+- `Modelo/`: entidades y lógica del dominio.
+- `Persistencia/`: configuración de la base de datos, entidades ORM y conversiones.
 
-4. Set up the required environment variables (see .env.example for details).
-
-5. Start the application:
-    ```sh
-    npm start
-    cd client
-    npm start
-    ```
-
-## Contributions
-
-Contributions to the Bonvino project are welcome. If you wish to collaborate, please follow these steps:
-
-1. Fork the repository.
-
-2. Create a new branch with your feature or fix:
-    ```sh
-    git checkout -b my-new-feature
-    ```
-
-3. Make your changes and commit them:
-    ```sh
-    git commit -m "Added new feature"
-    ```
-
-4. Push your changes to the remote repository:
-    ```sh
-    git push origin my-new-feature
-    ```
-
-5. Create a Pull Request on GitHub and wait for review.
-
-## License
-
-This project is licensed under the MIT License. For more details, see the LICENSE file.
+La lógica principal del proceso de actualización se encuentra en `gestorImportarActualizacion.py`.
